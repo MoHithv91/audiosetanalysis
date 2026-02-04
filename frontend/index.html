@@ -1,0 +1,301 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description"
+        content="PANNs: Large-Scale Pretrained Audio Neural Networks for Audio Pattern Recognition - Interactive Demo">
+    <meta name="theme-color" content="#0a0f1c">
+    <title>PANNs Audio Analysis - Interactive Demo</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+    <base target="_blank">
+</head>
+
+<body>
+    <!-- Floating Orbs Background -->
+    <div class="orb orb-1"></div>
+    <div class="orb orb-2"></div>
+    <div class="orb orb-3"></div>
+
+    <div class="container">
+        <!-- Header -->
+        <header class="header" id="header">
+            <div class="header-content">
+                <div class="logo-section">
+                    <div class="logo-wrapper">
+                        <div class="logo-ring"></div>
+                        <div class="logo-icon">
+                            <svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24"
+                                fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                                stroke-linejoin="round">
+                                <path d="M2 10v3" />
+                                <path d="M6 6v11" />
+                                <path d="M10 3v18" />
+                                <path d="M14 8v7" />
+                                <path d="M18 5v13" />
+                                <path d="M22 10v4" />
+                            </svg>
+                        </div>
+                    </div>
+                    <div>
+                        <h1>PANNs Audio Analysis</h1>
+                        <p class="subtitle">Large-Scale Pretrained Audio Neural Networks</p>
+                    </div>
+                </div>
+                <div class="status-badge">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none"
+                        stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <path
+                            d="m12 3-1.912 5.813a2 2 0 0 1-1.275 1.275L3 12l5.813 1.912a2 2 0 0 1 1.275 1.275L12 21l1.912-5.813a2 2 0 0 1 1.275-1.275L21 12l-5.813-1.912a2 2 0 0 1-1.275-1.275L12 3Z" />
+                    </svg>
+                    <span>Interactive Demo</span>
+                </div>
+            </div>
+        </header>
+
+        <!-- Main Content -->
+        <main class="main-content">
+            <!-- Demo Section -->
+            <section class="demo-section" id="demoSection">
+                <div class="section-title-wrapper">
+                    <div class="section-icon">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none"
+                            stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" />
+                            <polyline points="17 8 12 3 7 8" />
+                            <line x1="12" x2="12" y1="3" y2="15" />
+                        </svg>
+                    </div>
+                    <h2 class="section-title">Try It Out</h2>
+                </div>
+
+                <div class="demo-container">
+                    <div class="upload-area" id="uploadArea">
+                        <div class="upload-content">
+                            <div class="upload-icon-wrapper">
+                                <svg xmlns="http://www.w3.org/2000/svg" width="40" height="40" viewBox="0 0 24 24"
+                                    fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                                    stroke-linejoin="round">
+                                    <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" />
+                                    <polyline points="17 8 12 3 7 8" />
+                                    <line x1="12" x2="12" y1="3" y2="15" />
+                                </svg>
+                            </div>
+                            <h3>Upload Audio File</h3>
+                            <p>Drag & drop or click to select</p>
+                            <p class="upload-hint">Supports: WAV, MP3, FLAC (max 10MB)</p>
+                        </div>
+                        <div class="upload-loading" id="uploadLoading" style="display: none;">
+                            <div class="spinner"></div>
+                            <h3>Processing Audio...</h3>
+                            <p>Analyzing with neural networks</p>
+                        </div>
+                        <input type="file" id="fileInput" accept="audio/*" hidden>
+                    </div>
+
+                    <div class="analysis-options">
+                        <h3>
+                            <span class="step-number">01</span>
+                            Analysis Type
+                        </h3>
+                        <div class="option-buttons">
+                            <button class="option-btn active" data-mode="tagging">
+                                <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24"
+                                    fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                                    stroke-linejoin="round">
+                                    <path
+                                        d="M12.586 2.586A2 2 0 0 0 11.172 2H4a2 2 0 0 0-2 2v7.172a2 2 0 0 0 .586 1.414l8.704 8.704a2.426 2.426 0 0 0 3.42 0l6.58-6.58a2.426 2.426 0 0 0 0-3.42z" />
+                                    <circle cx="7.5" cy="7.5" r=".5" fill="currentColor" />
+                                </svg>
+                                Audio Tagging
+                            </button>
+                            <button class="option-btn" data-mode="detection">
+                                <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24"
+                                    fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                                    stroke-linejoin="round">
+                                    <circle cx="11" cy="11" r="8" />
+                                    <path d="m21 21-4.3-4.3" />
+                                </svg>
+                                Event Detection
+                            </button>
+                            <button class="option-btn" data-mode="both">
+                                <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24"
+                                    fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                                    stroke-linejoin="round">
+                                    <polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2" />
+                                </svg>
+                                Both
+                            </button>
+                        </div>
+                    </div>
+
+                    <div class="sample-audio">
+                        <h3>
+                            <span class="step-number">02</span>
+                            Or Try Sample Audio
+                        </h3>
+                        <div class="sample-grid">
+                            <button class="sample-btn" data-sample="R9_ZSCveAHg_7s.wav">
+                                <div class="sample-icon-wrapper">
+                                    <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24"
+                                        fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                                        stroke-linejoin="round">
+                                        <path
+                                            d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z" />
+                                    </svg>
+                                </div>
+                                <div class="sample-info">
+                                    <span class="sample-name">Phone Ring</span>
+                                    <span class="sample-meta">Sample audio</span>
+                                </div>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Results Section -->
+            <section class="results-section" id="resultsSection" style="display: none;">
+                <div class="section-title-wrapper">
+                    <div class="section-icon success">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none"
+                            stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <path d="M22 12h-4l-3 9L9 3l-3 9H2" />
+                        </svg>
+                    </div>
+                    <h2 class="section-title">Analysis Results</h2>
+                </div>
+
+                <div class="results-container">
+                    <div class="audio-player">
+                        <h3>
+                            <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24"
+                                fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                                stroke-linejoin="round">
+                                <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5" />
+                                <path d="M15.54 8.46a5 5 0 0 1 0 7.07" />
+                            </svg>
+                            Audio Preview
+                        </h3>
+                        <div class="audio-wrapper">
+                            <audio controls id="audioPlayer">
+                                <source id="audioSource" src="">
+                                Your browser does not support the audio element.
+                            </audio>
+                        </div>
+                    </div>
+
+                    <div class="anomaly-results" id="anomalyResults" style="display: none;">
+                        <h3>
+                            <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24"
+                                fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                                stroke-linejoin="round">
+                                <path d="m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3Z" />
+                                <path d="M12 9v4" />
+                                <path d="M12 17h.01" />
+                            </svg>
+                            Anomalous Sound Detection
+                        </h3>
+                        <div class="anomaly-dashboard">
+                            <div class="anomaly-score-widget">
+                                <div class="gauge-container">
+                                    <svg viewBox="0 0 100 50" class="gauge">
+                                        <path d="M 10 50 A 40 40 0 0 1 90 50" class="gauge-bg" />
+                                        <path d="M 10 50 A 40 40 0 0 1 90 50" class="gauge-fill" id="anomalyGaugeFill"
+                                            stroke-dasharray="0 157" />
+                                    </svg>
+                                    <div class="gauge-value" id="anomalyScoreValue">0%</div>
+                                </div>
+                                <div class="anomaly-status" id="anomalyStatusText">Status: Monitoring</div>
+                            </div>
+                            <div class="anomaly-details">
+                                <h4>Detected Anomalies</h4>
+                                <ul class="anomaly-list" id="anomalyList">
+                                    <!-- Anomaly details will be inserted here -->
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="tags-results" id="tagsResults">
+                        <h3>
+                            <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24"
+                                fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                                stroke-linejoin="round">
+                                <path
+                                    d="M12.586 2.586A2 2 0 0 0 11.172 2H4a2 2 0 0 0-2 2v7.172a2 2 0 0 0 .586 1.414l8.704 8.704a2.426 2.426 0 0 0 3.42 0l6.58-6.58a2.426 2.426 0 0 0 0-3.42z" />
+                                <circle cx="7.5" cy="7.5" r=".5" fill="currentColor" />
+                            </svg>
+                            Top Audio Tags
+                        </h3>
+                        <div class="tags-list" id="tagsList">
+                            <!-- Tags will be inserted here -->
+                        </div>
+                    </div>
+
+                    <div class="detection-results" id="detectionResults">
+                        <h3>
+                            <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24"
+                                fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                                stroke-linejoin="round">
+                                <circle cx="11" cy="11" r="8" />
+                                <path d="m21 21-4.3-4.3" />
+                            </svg>
+                            Sound Event Detection
+                        </h3>
+                        <div class="detection-viz" id="detectionViz">
+                            <!-- Visualization will be inserted here -->
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </main>
+
+        <!-- Footer -->
+        <footer class="footer">
+            <div class="footer-content">
+                <div class="footer-authors">
+                    <p class="footer-label">Developed by</p>
+                    <div class="authors-list">
+                        <span>Mohith V (1RV23AI057)</span>
+                        <span class="separator">•</span>
+                        <span>Manvith S (1RV23AI052)</span>
+                    </div>
+                </div>
+                <div class="footer-links">
+                    <a href="https://arxiv.org/abs/1912.10211" target="_blank" rel="noopener noreferrer"
+                        class="footer-link">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none"
+                            stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <path d="M15 3h6v6" />
+                            <path d="M10 14 21 3" />
+                            <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6" />
+                        </svg>
+                        Paper
+                    </a>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>Based on PANNs: Large-Scale Pretrained Audio Neural Networks</p>
+                <p class="made-with">
+                    Made with
+                    <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24"
+                        fill="currentColor" stroke="none">
+                        <path
+                            d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z" />
+                    </svg>
+                    for audio research
+                </p>
+            </div>
+        </footer>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+
+</html>
